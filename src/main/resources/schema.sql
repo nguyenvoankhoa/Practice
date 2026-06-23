@@ -25,11 +25,7 @@ CREATE TABLE IF NOT EXISTS users (
     );
 
 -- Create Authorities/Roles Table
-CREATE TABLE IF NOT EXISTS authorities (
-    username VARCHAR(50) NOT NULL,
-    authority VARCHAR(50) NOT NULL,
-    CONSTRAINT fk_authorities_users FOREIGN KEY(username) REFERENCES users(username)
-    );
-
--- Ensure fast lookup by username
-CREATE UNIQUE INDEX IF NOT EXISTS ix_auth_username ON authorities (username, authority);
+CREATE TABLE IF NOT EXISTS user_roles (
+    username VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL
+);

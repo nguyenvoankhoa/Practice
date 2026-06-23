@@ -27,7 +27,7 @@ VALUES ('1',
 
 
 -- Insert the user into the main table
-INSERT INTO app_users (username, password, enabled)
+INSERT INTO users (username, password, enabled)
 VALUES ('admin', '$2a$10$.mDWGSE6S77LCHYnkOuj8.Nb9RXejmiKSbI8LC9WOmrrXU1A0FNOq', TRUE); --123--
 
 -- Insert the Enum value into the collection table

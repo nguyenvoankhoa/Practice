@@ -1,25 +1,22 @@
 spring:
   application:
     name: OIDC And OAuth2 Demo
+
+  # Supabase PostgreSQL Configuration
   datasource:
-    url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: password
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+    url: jdbc:postgresql://db.dzihbmbwwgsucjbtycja.supabase.co:5432/postgres
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password:
+
   sql:
     init:
-      mode: always
-      schema-locations: "classpath:schema.sql"
-      data-locations: "classpath:data.sql"
+      mode: never
 
   jpa:
-    defer-datasource-initialization: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
-      ddl-auto: update
+      ddl-auto: update # Hibernate will map entities to Supabase automatically
     show-sql: true
 
 server:
