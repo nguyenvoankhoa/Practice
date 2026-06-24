@@ -7,7 +7,7 @@ spring:
     url: jdbc:postgresql://db.dzihbmbwwgsucjbtycja.supabase.co:5432/postgres
     driver-class-name: org.postgresql.Driver
     username: postgres
-    password: ankhoa06042003
+    password:
 
   sql:
     init:
