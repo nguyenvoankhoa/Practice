@@ -10,6 +10,8 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.authorization.JdbcOAuth2AuthorizationService;
+import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
 import org.springframework.security.oauth2.server.authorization.client.JdbcRegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
@@ -63,18 +65,24 @@ public class AuthorizationServerConfig {
 
     @Bean
     public AuthorizationServerSettings authorizationServerSettings() {
-      // return (new Builder()).multipleIssuersAllowed(false)
-      // .authorizationEndpoint("/oauth2/authorize")
-      // .pushedAuthorizationRequestEndpoint("/oauth2/par")
-      // .deviceAuthorizationEndpoint("/oauth2/device_authorization")
-      // .deviceVerificationEndpoint("/oauth2/device_verification")
-      // .tokenEndpoint("/oauth2/token").jwkSetEndpoint("/oauth2/jwks")
-      // .tokenRevocationEndpoint("/oauth2/revoke") - need credentials
-      // .tokenIntrospectionEndpoint("/oauth2/introspect")
-      // .clientRegistrationEndpoint("/oauth2/register")
-      // .oidcClientRegistrationEndpoint("/connect/register")
-      // .oidcUserInfoEndpoint("/userinfo")
-      // .oidcLogoutEndpoint("/connect/logout");
+        // return (new Builder()).multipleIssuersAllowed(false)
+        // .authorizationEndpoint("/oauth2/authorize")
+        // .pushedAuthorizationRequestEndpoint("/oauth2/par")
+        // .deviceAuthorizationEndpoint("/oauth2/device_authorization")
+        // .deviceVerificationEndpoint("/oauth2/device_verification")
+        // .tokenEndpoint("/oauth2/token")
+        // .jwkSetEndpoint("/oauth2/jwks")
+        // .tokenRevocationEndpoint("/oauth2/revoke")                                - need credentials
+        // .tokenIntrospectionEndpoint("/oauth2/introspect")
+        // .clientRegistrationEndpoint("/oauth2/register")
+        // .oidcClientRegistrationEndpoint("/connect/register")
+        // .oidcUserInfoEndpoint("/userinfo")
+        // .oidcLogoutEndpoint("/connect/logout");
         return AuthorizationServerSettings.builder().build();
+    }
+
+    @Bean
+    public OAuth2AuthorizationService authorizationService(JdbcTemplate jdbcTemplate, RegisteredClientRepository registeredClientRepository) {
+        return new JdbcOAuth2AuthorizationService(jdbcTemplate, registeredClientRepository);
     }
 }

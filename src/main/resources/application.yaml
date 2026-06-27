@@ -4,10 +4,10 @@ spring:
 
   # Supabase PostgreSQL Configuration
   datasource:
-    url: jdbc:postgresql://db.dzihbmbwwgsucjbtycja.supabase.co:5432/postgres
+    url: jdbc:postgresql://aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres
     driver-class-name: org.postgresql.Driver
-    username: postgres
-    password:
+    username: postgres.dzihbmbwwgsucjbtycja
+    password: ankhos06042003
 
   sql:
     init:
@@ -16,7 +16,7 @@ spring:
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
-      ddl-auto: update # Hibernate will map entities to Supabase automatically
+      ddl-auto: none
     show-sql: true
 
 server:

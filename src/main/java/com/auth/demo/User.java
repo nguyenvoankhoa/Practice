@@ -21,7 +21,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 @Entity
-@Table(name = "app_users")
+@Table(name = "users")
 @Setter
 public class User implements UserDetails {
 
